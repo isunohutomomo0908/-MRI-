@@ -69,15 +69,10 @@ button:hover {
     min-height: 320px;
 }
 
-.image-area,
-.barcode-area {
-    width: min(300px, 40%);
-    flex: 0 0 min(300px, 40%);
-    position: relative;
-}
-
 .image-area {
+    width: min(300px, 40%);
     aspect-ratio: 1;
+    position: relative;
 }
 
 #imageCanvas {
@@ -87,15 +82,27 @@ button:hover {
     border: 1px solid #ddd;
 }
 
+.y-control {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
 
-#yValue {
-    position: absolute;
-    top: calc(100% + 12px);
-    white-space: nowrap;
+#ySlider {
+    height: 260px;
+    width: 24px;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    cursor: pointer;
 }
 
 .barcode-area {
+    width: min(300px, 40%);
     height: 300px;
+    position: relative;
 }
 
 #numberLine {
@@ -109,6 +116,18 @@ button:hover {
 
 #imageArea.hidden {
     visibility: hidden;
+}
+
+p {
+    color: #666;
+    font-size: 14px;
+}
+#hintButton {
+    background: #2563eb;
+}
+
+#hintButton:hover {
+    background: #1d4ed8;
 }
 
 .play-controls {
@@ -129,74 +148,25 @@ button:hover {
     width: 120px;
 }
 
-#hintButton {
-    background: #2563eb;
-}
-
-#hintButton:hover {
-    background: #1d4ed8;
-}
-
-p {
-    color: #666;
-    font-size: 14px;
+#yValue {
+    display: inline-block;
+    width: 65px;
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 600px) {
-    body {
-        padding: 15px 10px;
-    }
-
     .workspace {
         gap: 10px;
-        min-height: auto;
     }
 
     .image-area,
     .barcode-area {
         width: 38%;
-        flex: 0 0 38%;
-        aspect-ratio: 1;
-    }
-
-    .barcode-area {
-        height: auto;
     }
 
     .y-control {
-    position: relative;
-    align-self: stretch;
-    height: auto;
-    flex-shrink: 0;
-}
-
-#ySlider {
-    height: 100%;
-    min-height: 0;
-    width: 24px;
-}
-
-    #yValue {
-        width: 45px;
-        font-size: 12px;
-    }
-
-    .panel {
-        padding: 12px;
-    }
-
-    .play-controls {
-        gap: 8px;
-    }
-
-    .play-controls button,
-    .controls button {
-        padding: 9px 10px;
-        font-size: 13px;
-    }
-
-    #speedSlider {
-        width: 100px;
+        flex-shrink: 0;
     }
 }
-

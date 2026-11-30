@@ -162,31 +162,25 @@ function drawBarcode(intervals, y) {
             height
         );
     });
-    
-const imageArea = document.getElementById("imageArea");
-const barcodeArea = lineCanvas.parentElement;
 
-const yPosition = linkedMode
-    ? (imageHeight - 1 - y) / imageHeight
-    : 0.5;
+    const imageArea = document.getElementById("imageArea");
 
-const imageRect = imageArea.getBoundingClientRect();
-const barcodeRect = barcodeArea.getBoundingClientRect();
+    const yPosition = linkedMode
+        ? (imageHeight - 1 - y) / imageHeight
+        : 0.5;
 
-const displayHeight = imageArea.clientHeight;
-const barcodeHeight = lineCanvas.getBoundingClientRect().height;
+    const displayHeight = imageArea.clientHeight;
 
-const offsetY = imageRect.top - barcodeRect.top;
-
-lineCanvas.style.top =
-    `${offsetY + yPosition * displayHeight - barcodeHeight / 2}px`;
-
+    lineCanvas.style.top =
+        `${yPosition * displayHeight - height / 2}px`;
 }
 
 function update() {
     if (!imageData) return;
 
     const y = Number(ySlider.value);
+
+    yValue.textContent = `${y} px`;
 
     const intervals = getIntervals(y);
 
