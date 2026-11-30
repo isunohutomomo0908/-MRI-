@@ -188,8 +188,6 @@ function update() {
 
     const y = Number(ySlider.value);
 
-    yValue.textContent = `${y} px`;
-
     const intervals = getIntervals(y);
 
     drawImage(y);
