@@ -156,17 +156,55 @@ p {
     font-variant-numeric: tabular-nums;
 }
 
+
 @media (max-width: 600px) {
     .workspace {
         gap: 10px;
+        min-height: auto;
     }
 
     .image-area,
     .barcode-area {
         width: 38%;
+        aspect-ratio: 1;
+        flex-shrink: 1;
+    }
+
+    .barcode-area {
+        height: auto;
+    }
+
+    #numberLine {
+        width: 100%;
+        height: 15px;
     }
 
     .y-control {
+        height: auto;
         flex-shrink: 0;
     }
+
+    #ySlider {
+        height: 220px;
+    }
+
+    #yValue {
+        width: 45px;
+        font-size: 12px;
+    }
+
+    .panel {
+        padding: 12px;
+    }
+
+    .play-controls {
+        gap: 8px;
+    }
+
+    .play-controls button,
+    .controls button {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
 }
+
