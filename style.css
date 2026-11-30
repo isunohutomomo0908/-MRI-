@@ -100,7 +100,7 @@ button:hover {
 }
 
 #ySlider {
-    height: 100%;
+    height: min(260px, 38vw);
     min-height: 0;
     width: 24px;
     margin: 0;
