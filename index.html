@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanji Barcode Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Kanji Barcode Quiz</h1>
+
+        <section class="panel">
+            <h2>問題</h2>
+
+            <div class="controls" id="inputControls">
+                <input type="text" id="characterInput" value="森" maxlength="1">
+                <button id="generateButton">生成</button>
+                <button id="randomButton">ランダム</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>文字とY座標</h2>
+
+            <div class="workspace">
+                <div class="image-area" id="imageArea">
+                    <canvas id="imageCanvas"></canvas>
+                </div>
+
+                <div class="y-control">
+                    <input type="range" id="ySlider"
+                        min="0" max="299" value="150">
+                    <span id="yValue">150 px</span>
+                </div>
+
+                <div class="barcode-area">
+                    <canvas id="numberLine"></canvas>
+                </div>
+            </div>
+
+            <div class="play-controls">
+                <button id="playButton">▶ 再生</button>
+                <button id="reverseButton">↕ 往復再生</button>
+
+                <label>
+                    速度
+                    <input type="range" id="speedSlider"
+                        min="1" max="30" value="5">
+                    <span id="speedValue">5</span>
+                </label>
+            </div>
+
+            <div class="controls">
+                <button id="toggleButton">漢字を隠す</button>
+                <button id="hintButton">ヒント：連動モード</button>
+            </div>
+
+            <p id="imageInfo"></p>
+            <p id="intervalInfo"></p>
+        </section>
+    </main>
+
+    <script src="kanji-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
