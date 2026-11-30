@@ -157,6 +157,7 @@ p {
 }
 
 
+
 @media (max-width: 600px) {
     .workspace {
         gap: 10px;
@@ -174,23 +175,13 @@ p {
         height: auto;
     }
 
-    #numberLine {
-        width: 100%;
-        height: 15px;
-    }
-
     .y-control {
-        height: auto;
+        height: 300px;
         flex-shrink: 0;
     }
 
     #ySlider {
-        height: 220px;
-    }
-
-    #yValue {
-        width: 45px;
-        font-size: 12px;
+        height: 260px;
     }
 
     .panel {
