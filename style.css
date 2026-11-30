@@ -69,10 +69,15 @@ button:hover {
     min-height: 320px;
 }
 
-.image-area {
+.image-area,
+.barcode-area {
     width: min(300px, 40%);
-    aspect-ratio: 1;
+    flex: 0 0 min(300px, 40%);
     position: relative;
+}
+
+.image-area {
+    aspect-ratio: 1;
 }
 
 #imageCanvas {
@@ -89,6 +94,7 @@ button:hover {
     align-items: center;
     justify-content: center;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 #ySlider {
@@ -99,10 +105,16 @@ button:hover {
     cursor: pointer;
 }
 
+#yValue {
+    display: inline-block;
+    width: 65px;
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
 .barcode-area {
-    width: min(300px, 40%);
     height: 300px;
-    position: relative;
 }
 
 #numberLine {
@@ -116,18 +128,6 @@ button:hover {
 
 #imageArea.hidden {
     visibility: hidden;
-}
-
-p {
-    color: #666;
-    font-size: 14px;
-}
-#hintButton {
-    background: #2563eb;
-}
-
-#hintButton:hover {
-    background: #1d4ed8;
 }
 
 .play-controls {
@@ -148,17 +148,24 @@ p {
     width: 120px;
 }
 
-#yValue {
-    display: inline-block;
-    width: 65px;
-    text-align: center;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+#hintButton {
+    background: #2563eb;
 }
 
+#hintButton:hover {
+    background: #1d4ed8;
+}
 
+p {
+    color: #666;
+    font-size: 14px;
+}
 
 @media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
     .workspace {
         gap: 10px;
         min-height: auto;
@@ -167,8 +174,8 @@ p {
     .image-area,
     .barcode-area {
         width: 38%;
+        flex: 0 0 38%;
         aspect-ratio: 1;
-        flex-shrink: 1;
     }
 
     .barcode-area {
@@ -184,6 +191,11 @@ p {
         height: 260px;
     }
 
+    #yValue {
+        width: 45px;
+        font-size: 12px;
+    }
+
     .panel {
         padding: 12px;
     }
@@ -196,6 +208,10 @@ p {
     .controls button {
         padding: 9px 10px;
         font-size: 13px;
+    }
+
+    #speedSlider {
+        width: 100px;
     }
 }
 
